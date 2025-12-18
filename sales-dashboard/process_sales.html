@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Process Sales Transactions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Load dark mode preference from localStorage
+        window.onload = function() {
+            if (localStorage.getItem('theme') === 'dark') {
+                document.documentElement.classList.add('dark');
+            }
+        };
+    </script>
+</head>
+<body class="flex items-center justify-center min-h-screen bg-gradient-to-br from-green-300 to-blue-400 dark:from-gray-900 dark:to-gray-700">
+
+    <div class="bg-white/20 backdrop-blur-lg shadow-lg rounded-xl p-6 w-full max-w-md text-center border border-white/30 dark:bg-gray-800/80">
+        <h2 class="text-2xl font-bold text-gray-900 dark:text-gray-200 mb-4">🛒 Process Sales Transactions</h2>
+        <p class="text-gray-700 dark:text-gray-300">Enter sales details below:</p>
+
+        <form class="mt-4 space-y-3">
+            <div>
+                <label for="product" class="block text-gray-900 dark:text-gray-200">Product Name:</label>
+                <input type="text" id="product" name="product" required 
+                       class="w-full p-3 bg-white/20 text-gray-900 dark:bg-gray-700 dark:text-gray-300 rounded-md placeholder-gray-500 outline-none focus:ring-2 focus:ring-green-300">
+            </div>
+
+            <div>
+                <label for="quantity" class="block text-gray-900 dark:text-gray-200">Quantity:</label>
+                <input type="number" id="quantity" name="quantity" required 
+                       class="w-full p-3 bg-white/20 text-gray-900 dark:bg-gray-700 dark:text-gray-300 rounded-md placeholder-gray-500 outline-none focus:ring-2 focus:ring-green-300">
+            </div>
+
+            <div>
+                <label for="price" class="block text-gray-900 dark:text-gray-200">Price per Item:</label>
+                <input type="number" id="price" name="price" required 
+                       class="w-full p-3 bg-white/20 text-gray-900 dark:bg-gray-700 dark:text-gray-300 rounded-md placeholder-gray-500 outline-none focus:ring-2 focus:ring-green-300">
+            </div>
+
+            <button type="submit" 
+                    class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-3 rounded-lg transition">
+                ✅ Complete Transaction
+            </button>
+        </form>
+
+        <button onclick="window.location.href='sales-dashboard.html'" 
+                class="w-full bg-gray-600 hover:bg-gray-700 text-white font-semibold py-3 rounded-lg mt-3 transition">
+            ⬅ Back to Home
+        </button>
+    </div>
+
+</body>
+</html>

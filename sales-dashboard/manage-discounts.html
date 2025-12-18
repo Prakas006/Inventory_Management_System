@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Discounts & Offers</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        function addOffer() {
+            const offerName = document.getElementById('offerName').value.trim();
+            const discountType = document.getElementById('discountType').value;
+            const discountValue = document.getElementById('discountValue').value.trim();
+
+            if (!offerName || !discountValue || discountValue <= 0) {
+                alert("Please fill out all fields with valid information.");
+                return;
+            }
+
+            const tableBody = document.querySelector("#offersTable tbody");
+
+            const row = document.createElement("tr");
+            row.classList.add("border-b", "hover:bg-gray-100", "dark:hover:bg-gray-700");
+            row.innerHTML = `
+                <td class="py-2 px-4">${offerName}</td>
+                <td class="py-2 px-4">${discountType}</td>
+                <td class="py-2 px-4">${discountType === "Percentage" ? discountValue + "%" : "₹" + discountValue}</td>
+                <td class="py-2 px-4 text-center">
+                    <button onclick="deleteOffer(this)" class="bg-red-500 hover:bg-red-600 text-white py-1 px-3 rounded">❌</button>
+                </td>
+            `;
+            tableBody.appendChild(row);
+
+            // Clear form fields after submission
+            document.getElementById('offerName').value = '';
+            document.getElementById('discountValue').value = '';
+        }
+
+        function deleteOffer(button) {
+            button.parentElement.parentElement.remove();
+        }
+    </script>
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen bg-gradient-to-br from-blue-300 to-green-400 dark:from-gray-900 dark:to-gray-700">
+
+    <div class="bg-white/30 backdrop-blur-lg shadow-lg rounded-xl p-6 w-full max-w-md text-center border border-white/30 dark:bg-gray-800/80">
+        <h2 class="text-2xl font-bold text-gray-900 dark:text-gray-200 mb-4">🎁 Manage Discounts & Offers</h2>
+        <p class="text-gray-700 dark:text-gray-300">Create or update discount offers:</p>
+
+        <input type="text" id="offerName" placeholder="Offer Name" required
+               class="w-full px-4 py-3 mt-3 border rounded-lg text-gray-900 dark:text-gray-200 dark:bg-gray-700 dark:border-gray-600">
+        
+        <select id="discountType"
+                class="w-full px-4 py-3 mt-3 border rounded-lg text-gray-900 dark:text-gray-200 dark:bg-gray-700 dark:border-gray-600">
+            <option value="Percentage">Percentage (%)</option>
+            <option value="Flat">Flat Discount (₹)</option>
+        </select>
+        
+        <input type="number" id="discountValue" placeholder="Discount Value" required
+               class="w-full px-4 py-3 mt-3 border rounded-lg text-gray-900 dark:text-gray-200 dark:bg-gray-700 dark:border-gray-600">
+        
+        <button onclick="addOffer()" 
+                class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg mt-4 transition">
+            ➕ Add Offer
+        </button>
+
+        <!-- Offer Table -->
+        <div class="mt-6">
+            <table id="offersTable" class="w-full border-collapse shadow-md rounded-lg overflow-hidden">
+                <thead>
+                    <tr class="bg-gray-200 dark:bg-gray-700">
+                        <th class="py-2 px-4">Offer Name</th>
+                        <th class="py-2 px-4">Type</th>
+                        <th class="py-2 px-4">Value</th>
+                        <th class="py-2 px-4">Action</th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white dark:bg-gray-800"></tbody>
+            </table>
+        </div>
+
+        <!-- Back Button -->
+        <button onclick="window.location.href='sales-dashboard.html'"
+                class="w-full bg-gray-600 hover:bg-gray-700 text-white font-semibold py-3 rounded-lg mt-6 transition">
+            ⬅ Back to Home
+        </button>
+
+    </div>
+
+</body>
+</html>

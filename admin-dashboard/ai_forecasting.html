@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Demand Forecasting</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      background: linear-gradient(135deg, #e0c3fc, #8ec5fc);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-white p-8 rounded-2xl shadow-xl w-full max-w-3xl">
+    <h2 class="text-2xl font-semibold text-center mb-6">AI Demand Forecasting</h2>
+
+    <div class="mb-6">
+      <label for="productSelect" class="block font-medium mb-2">Select Product:</label>
+      <select id="productSelect" class="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-400">
+        <option value="T-Shirt">T-Shirt</option>
+        <option value="Jeans">Jeans</option>
+        <option value="Jacket">Jacket</option>
+        <option value="Shorts">Shorts</option>
+      </select>
+    </div>
+
+    <button onclick="forecastDemand()" class="w-full bg-indigo-500 text-white py-2 rounded-lg hover:bg-indigo-600">🔍 Forecast Demand</button>
+
+    <canvas id="forecastChart" class="mt-6"></canvas>
+
+    <div class="mt-6 flex justify-start">
+      <button onclick="window.location.href='admin-dashboard.html'" class="bg-gray-300 text-black py-2 px-4 rounded-lg hover:bg-gray-400">⬅ Back to Dashboard</button>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const ctx = document.getElementById('forecastChart').getContext('2d');
+      const forecastChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May'],
+          datasets: [{
+            label: 'Demand Forecast',
+            data: [100, 150, 200, 175, 250],
+            backgroundColor: 'rgba(75, 192, 192, 0.5)',
+            borderColor: 'rgba(75, 192, 192, 1)',
+            borderWidth: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: {
+              display: true,
+              position: 'top'
+            }
+          }
+        }
+      });
+    });
+
+    function forecastDemand() {
+      const product = document.getElementById('productSelect').value;
+      alert(`Demand forecast for ${product} will be generated soon.`);
+      // Update chart or perform further logic
+    }
+  </script>
+</body>
+</html>

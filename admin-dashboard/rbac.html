@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            background: linear-gradient(to bottom right, #6a0572, #c06c84);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+        .dashboard-container {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            width: 300px;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+        }
+        h2, label {
+            color: #fff;
+        }
+        .search-bar input, select {
+            width: 100%;
+            padding: 8px;
+            border: none;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .menu button {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.3);
+            color: #fff;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .menu .disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .logout {
+            margin-top: 10px;
+            padding: 10px;
+            width: 100%;
+            background: #540d6e;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <h2>Welcome, Admin</h2>
+        <label for="userRole">Select Role:</label>
+        <select id="userRole" onchange="updateAccess()">
+            <option value="Admin">Admin</option>
+            <option value="Manager">Manager</option>
+            <option value="Sales Staff">Sales Staff</option>
+        </select>
+        <div class="search-bar">
+            <input type="text" placeholder="🔍 Search...">
+        </div>
+        <div class="menu" id="menuOptions">
+            <button class="admin manager">📦 Manage Inventory</button>
+            <button class="admin">👥 Add/Remove Users</button>
+            <button class="admin manager sales">📊 View Sales Reports</button>
+            <button class="admin manager">🤖 AI Demand Forecasting</button>
+            <button class="admin disabled">♡ Role-Based Access Control</button>
+        </div>
+        <button class="logout">🚪 Logout</button>
+    </div>
+    <script>
+        function updateAccess() {
+            var role = document.getElementById("userRole").value;
+            var buttons = document.querySelectorAll(".menu button");
+            
+            buttons.forEach(button => {
+                button.style.display = "none";
+            });
+            
+            document.querySelectorAll("." + role.toLowerCase().replace(" ", "")).forEach(button => {
+                button.style.display = "block";
+            });
+        }
+        
+        document.querySelector('.logout').addEventListener('click', function() {
+            alert('Logging out...');
+        });
+        
+        updateAccess();
+    </script>
+</body>
+</html>

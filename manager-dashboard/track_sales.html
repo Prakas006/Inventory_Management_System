@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Sales | Manager Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../admin-dashboard/styles.css">
+    <style>
+        .sales-container {
+            background-color: var(--bg-white);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 30px;
+        }
+        
+        .filter-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+            align-items: flex-end;
+        }
+        
+        .filter-control {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .filter-control label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-color);
+        }
+        
+        .filter-control select, .filter-control input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-light);
+            color: var(--text-color);
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .btn-filter {
+            padding: 12px 20px;
+            border-radius: 8px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-filter:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        
+        .sales-dashboard-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .chart-container {
+            background-color: var(--bg-light);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .chart-title {
+            font-weight: 600;
+            font-size: 18px;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .chart-icon {
+            width: 32px;
+            height: 32px;
+            background-color: var(--primary-light-bg);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+        }
+        
+        .chart-options {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .chart-option {
+            padding: 8px 15px;
+            border-radius: 20px;
+            background-color: var(--bg-white);
+            color: var(--text-muted);
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid var(--border-color);
+        }
+        
+        .chart-option.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        .chart-placeholder {
+            width: 100%;
+            height: 300px;
+            background-color: var(--bg-white);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 14px;
+            border: 1px dashed var(--border-color);
+        }
+        
+        .chart-placeholder i {
+            font-size: 48px;
+            margin-bottom: 15px;
+            color: var(--primary-light);
+        }
+        
+        .chart-placeholder-content {
+            text-align: center;
+        }
+        
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        
+        .metric-card {
+            background-color: var(--bg-light);
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s;
+        }
+        
+        .metric-card:hover {
+            transform: translateY(-3px);
+        }
+        
+        .metric-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        
+        .metric-title {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+        
+        .metric-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        
+        .metric-icon.revenue {
+            background-color: var(--primary-color);
+        }
+        
+        .metric-icon.orders {
+            background-color: var(--success-color);
+        }
+        
+        .metric-icon.avg-order {
+            background-color: var(--warning-color);
+        }
+        
+        .metric-icon.conversion {
+            background-color: var(--info-color);
+        }
+        
+        .metric-value {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+        }
+        
+        .metric-trend {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 13px;
+        }
+        
+        .trend-up {
+            color: var(--success-color);
+        }
+        
+        .trend-down {
+            color: var(--danger-color);
+        }
+        
+        .sales-table-section {
+            margin-top: 30px;
+        }
+        
+        .sales-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .sales-table th {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 500;
+        }
+        
+        .sales-table td {
+            padding: 15px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-color);
+        }
+        
+        .sales-table tr:nth-child(even) {
+            background-color: var(--bg-light);
+        }
+        
+        .sales-table tr:hover {
+            background-color: rgba(118, 75, 162, 0.05);
+        }
+        
+        .status-pill {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            display: inline-block;
+        }
+        
+        .status-completed {
+            background-color: #D4EDDA;
+            color: #155724;
+        }
+        
+        .status-pending {
+            background-color: #FFF3CD;
+            color: #856404;
+        }
+        
+        .top-products {
+            margin-top: 30px;
+        }
+        
+        .product-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .product-item:last-child {
+            border-bottom: none;
+        }
+        
+        .product-icon {
+            width: 45px;
+            height: 45px;
+            background-color: var(--primary-light-bg);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: var(--primary-color);
+        }
+        
+        .product-info {
+            flex: 1;
+        }
+        
+        .product-name {
+            font-weight: 500;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+        }
+        
+        .product-category {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+        
+        .product-sales {
+            text-align: right;
+        }
+        
+        .sales-value {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+        }
+        
+        .sales-count {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+        
+        @media (max-width: 1024px) {
+            .sales-dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .metrics-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .chart-options {
+                flex-wrap: wrap;
+            }
+            
+            .chart-option {
+                font-size: 12px;
+                padding: 6px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-box-open"></i>
+                    <span>Inventory Pro</span>
+                </div>
+                <button id="mobile-toggle" class="mobile-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            
+            <div class="sidebar-menu">
+                <div class="menu-header">MAIN MENU</div>
+                <ul>
+                    <li>
+                        <a href="manager-dashboard.html">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="monitor_inventory.html">
+                            <i class="fas fa-box"></i>
+                            <span>Monitor Inventory</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="approve_reject.html">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Approve/Reject Orders</span>
+                        </a>
+                    </li>
+                    <li class="active">
+                        <a href="track_sales.html">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Track Sales</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="restocking_alerts.html">
+                            <i class="fas fa-bell"></i>
+                            <span>Restocking Alerts</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="employee_performance.html">
+                            <i class="fas fa-users"></i>
+                            <span>Employee Reports</span>
+                        </a>
+                    </li>
+                </ul>
+                
+                <div class="menu-header">SETTINGS</div>
+                <ul>
+                    <li>
+                        <a href="settings.html">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="fas fa-question-circle"></i>
+                            <span>Help</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="sidebar-footer">
+                <a href="../index.html" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </nav>
+        
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="search-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search sales...">
+                </div>
+                
+                <div class="top-bar-right">
+                    <div class="notifications">
+                        <i class="far fa-bell"></i>
+                        <span class="badge">5</span>
+                    </div>
+                    
+                    <div class="user-profile">
+                        <img src="../WhatsApp Image 2025-02-05 at 23.27.50_1a0fd83f.jpg" alt="Manager">
+                        <span>Manager User</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    
+                    <div class="theme-switch">
+                        <input type="checkbox" id="theme-toggle">
+                        <label for="theme-toggle">
+                            <i class="fas fa-moon"></i>
+                            <i class="fas fa-sun"></i>
+                        </label>
+                    </div>
+                </div>
+            </header>
+            
+            <div class="dashboard-content">
+                <div class="page-header">
+                    <h2>Track Sales</h2>
+                    <p>Analyze sales performance and identify trends</p>
+                </div>
+                
+                <div class="sales-container">
+                    <div class="filter-row">
+                        <div class="filter-control">
+                            <label>Date Range</label>
+                            <select id="date-range">
+                                <option value="today">Today</option>
+                                <option value="yesterday">Yesterday</option>
+                                <option value="7days" selected>Last 7 Days</option>
+                                <option value="30days">Last 30 Days</option>
+                                <option value="90days">Last 90 Days</option>
+                                <option value="custom">Custom Range</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-control">
+                            <label>Category</label>
+                            <select id="category-filter">
+                                <option value="all">All Categories</option>
+                                <option value="tshirt">T-shirts</option>
+                                <option value="jeans">Jeans</option>
+                                <option value="jacket">Jackets</option>
+                                <option value="sneakers">Sneakers</option>
+                                <option value="hats">Hats</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-control">
+                            <label>Sales Rep</label>
+                            <select id="sales-rep-filter">
+                                <option value="all">All Representatives</option>
+                                <option value="john">John Davis</option>
+                                <option value="sarah">Sarah Johnson</option>
+                                <option value="mike">Mike Wilson</option>
+                                <option value="anna">Anna Brown</option>
+                            </select>
+                        </div>
+                        
+                        <button class="btn-filter">
+                            <i class="fas fa-filter"></i> Apply Filters
+                        </button>
+                    </div>
+                    
+                    <div class="sales-dashboard-grid">
+                        <div class="chart-container">
+                            <div class="chart-header">
+                                <div class="chart-title">
+                                    <div class="chart-icon">
+                                        <i class="fas fa-chart-line"></i>
+                                    </div>
+                                    Sales Overview
+                                </div>
+                                <div class="chart-options">
+                                    <div class="chart-option active">Daily</div>
+                                    <div class="chart-option">Weekly</div>
+                                    <div class="chart-option">Monthly</div>
+                                    <div class="chart-option">Yearly</div>
+                                </div>
+                            </div>
+                            <div class="chart-placeholder">
+                                <div class="chart-placeholder-content">
+                                    <i class="fas fa-chart-bar"></i>
+                                    <p>Sales data visualization will appear here</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="metrics-grid">
+                            <div class="metric-card">
+                                <div class="metric-header">
+                                    <div class="metric-title">Total Revenue</div>
+                                    <div class="metric-icon revenue">
+                                        <i class="fas fa-dollar-sign"></i>
+                                    </div>
+                                </div>
+                                <div class="metric-value">$24,580</div>
+                                <div class="metric-trend trend-up">
+                                    <i class="fas fa-arrow-up"></i> 12.8% vs last period
+                                </div>
+                            </div>
+                            
+                            <div class="metric-card">
+                                <div class="metric-header">
+                                    <div class="metric-title">Total Orders</div>
+                                    <div class="metric-icon orders">
+                                        <i class="fas fa-shopping-cart"></i>
+                                    </div>
+                                </div>
+                                <div class="metric-value">358</div>
+                                <div class="metric-trend trend-up">
+                                    <i class="fas fa-arrow-up"></i> 8.5% vs last period
+                                </div>
+                            </div>
+                            
+                            <div class="metric-card">
+                                <div class="metric-header">
+                                    <div class="metric-title">Average Order Value</div>
+                                    <div class="metric-icon avg-order">
+                                        <i class="fas fa-receipt"></i>
+                                    </div>
+                                </div>
+                                <div class="metric-value">$68.75</div>
+                                <div class="metric-trend trend-up">
+                                    <i class="fas fa-arrow-up"></i> 3.2% vs last period
+                                </div>
+                            </div>
+                            
+                            <div class="metric-card">
+                                <div class="metric-header">
+                                    <div class="metric-title">Conversion Rate</div>
+                                    <div class="metric-icon conversion">
+                                        <i class="fas fa-chart-pie"></i>
+                                    </div>
+                                </div>
+                                <div class="metric-value">24.8%</div>
+                                <div class="metric-trend trend-down">
+                                    <i class="fas fa-arrow-down"></i> 1.4% vs last period
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-container top-products">
+                        <div class="chart-header">
+                            <div class="chart-title">
+                                <div class="chart-icon">
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                Top Selling Products
+                            </div>
+                            <div class="chart-options">
+                                <div class="chart-option active">Units Sold</div>
+                                <div class="chart-option">Revenue</div>
+                            </div>
+                        </div>
+                        
+                        <div class="product-item">
+                            <div class="product-icon">
+                                <i class="fas fa-tshirt"></i>
+                            </div>
+                            <div class="product-info">
+                                <div class="product-name">Basic Cotton T-shirt</div>
+                                <div class="product-category">T-shirts</div>
+                            </div>
+                            <div class="product-sales">
+                                <div class="sales-value">$4,850</div>
+                                <div class="sales-count">254 units</div>
+                            </div>
+                        </div>
+                        
+                        <div class="product-item">
+                            <div class="product-icon">
+                                <i class="fas fa-mitten"></i>
+                            </div>
+                            <div class="product-info">
+                                <div class="product-name">Winter Padded Jacket</div>
+                                <div class="product-category">Jackets</div>
+                            </div>
+                            <div class="product-sales">
+                                <div class="sales-value">$3,640</div>
+                                <div class="sales-count">80 units</div>
+                            </div>
+                        </div>
+                        
+                        <div class="product-item">
+                            <div class="product-icon">
+                                <i class="fas fa-socks"></i>
+                            </div>
+                            <div class="product-info">
+                                <div class="product-name">Slim Fit Denim Jeans</div>
+                                <div class="product-category">Jeans</div>
+                            </div>
+                            <div class="product-sales">
+                                <div class="sales-value">$2,925</div>
+                                <div class="sales-count">75 units</div>
+                            </div>
+                        </div>
+                        
+                        <div class="product-item">
+                            <div class="product-icon">
+                                <i class="fas fa-shoe-prints"></i>
+                            </div>
+                            <div class="product-info">
+                                <div class="product-name">Casual Canvas Sneakers</div>
+                                <div class="product-category">Sneakers</div>
+                            </div>
+                            <div class="product-sales">
+                                <div class="sales-value">$2,450</div>
+                                <div class="sales-count">50 units</div>
+                            </div>
+                        </div>
+                        
+                        <div class="product-item">
+                            <div class="product-icon">
+                                <i class="fas fa-hat-cowboy"></i>
+                            </div>
+                            <div class="product-info">
+                                <div class="product-name">Summer Beach Hat</div>
+                                <div class="product-category">Hats</div>
+                            </div>
+                            <div class="product-sales">
+                                <div class="sales-value">$1,275</div>
+                                <div class="sales-count">85 units</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="sales-table-section">
+                        <div class="chart-header">
+                            <div class="chart-title">
+                                <div class="chart-icon">
+                                    <i class="fas fa-list"></i>
+                                </div>
+                                Recent Transactions
+                            </div>
+                        </div>
+                        
+                        <table class="sales-table">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Date</th>
+                                    <th>Customer</th>
+                                    <th>Sales Rep</th>
+                                    <th>Items</th>
+                                    <th>Total</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#ORD-5842</td>
+                                    <td>Today, 11:25 AM</td>
+                                    <td>Jane Cooper</td>
+                                    <td>Sarah Johnson</td>
+                                    <td>5 items</td>
+                                    <td>$148.50</td>
+                                    <td><span class="status-pill status-completed">Completed</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#ORD-5841</td>
+                                    <td>Today, 10:15 AM</td>
+                                    <td>Robert Fox</td>
+                                    <td>Mike Wilson</td>
+                                    <td>8 items</td>
+                                    <td>$327.25</td>
+                                    <td><span class="status-pill status-completed">Completed</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#ORD-5840</td>
+                                    <td>Yesterday, 3:45 PM</td>
+                                    <td>Jacob Jones</td>
+                                    <td>Anna Brown</td>
+                                    <td>2 items</td>
+                                    <td>$92.80</td>
+                                    <td><span class="status-pill status-completed">Completed</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#ORD-5839</td>
+                                    <td>Yesterday, 1:20 PM</td>
+                                    <td>Albert Flores</td>
+                                    <td>John Davis</td>
+                                    <td>3 items</td>
+                                    <td>$112.40</td>
+                                    <td><span class="status-pill status-completed">Completed</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#ORD-5838</td>
+                                    <td>Yesterday, 11:05 AM</td>
+                                    <td>Kathryn Murphy</td>
+                                    <td>Sarah Johnson</td>
+                                    <td>1 item</td>
+                                    <td>$45.50</td>
+                                    <td><span class="status-pill status-completed">Completed</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#ORD-5837</td>
+                                    <td>Dec 15, 4:30 PM</td>
+                                    <td>Cody Fisher</td>
+                                    <td>Mike Wilson</td>
+                                    <td>4 items</td>
+                                    <td>$215.75</td>
+                                    <td><span class="status-pill status-pending">Pending</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#ORD-5836</td>
+                                    <td>Dec 15, 2:15 PM</td>
+                                    <td>Esther Howard</td>
+                                    <td>John Davis</td>
+                                    <td>6 items</td>
+                                    <td>$254.30</td>
+                                    <td><span class="status-pill status-completed">Completed</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html> 

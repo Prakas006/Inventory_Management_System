@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Inventory</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: linear-gradient(135deg, #e0c3fc, #8ec5fc);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-white p-8 rounded-2xl shadow-xl w-full max-w-lg">
+    <h2 class="text-2xl font-semibold text-center mb-6">Manage Inventory</h2>
+
+    <form id="inventoryForm" class="space-y-4">
+      <input type="text" id="productName" placeholder="Product Name" required class="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-400">
+      <input type="number" id="productQuantity" placeholder="Quantity" required class="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-400">
+      <input type="text" id="productCategory" placeholder="Category" required class="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-400">
+      <input type="number" id="productPrice" placeholder="Price" required class="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-400">
+      <button type="submit" class="w-full bg-indigo-500 text-white py-2 rounded-lg hover:bg-indigo-600">Add Product</button>
+    </form>
+
+    <table class="w-full mt-6 bg-white shadow rounded-lg">
+      <thead>
+        <tr class="bg-indigo-100">
+          <th class="py-2 px-4">Details</th>
+          <th class="py-2 px-4">Action</th>
+        </tr>
+      </thead>
+      <tbody id="inventoryTable">
+        <!-- Inventory items will be added here dynamically -->
+      </tbody>
+    </table>
+
+    <div class="mt-6 flex justify-between">
+      <button id="downloadPdfBtn" class="bg-green-500 text-white py-2 px-4 rounded-lg hover:bg-green-600">Download as PDF</button>
+      <button onclick="window.location.href='admin-dashboard.html'" class="bg-gray-300 text-black py-2 px-4 rounded-lg hover:bg-gray-400">⬅ Back to Dashboard</button>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script>
+    document.getElementById('inventoryForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const productName = document.getElementById('productName').value;
+      const productQuantity = document.getElementById('productQuantity').value;
+      const productCategory = document.getElementById('productCategory').value;
+      const productPrice = document.getElementById('productPrice').value;
+
+      const table = document.getElementById('inventoryTable');
+      const row = document.createElement('tr');
+
+      row.innerHTML = `
+        <td class="py-2 px-4">
+          <strong>Name:</strong> ${productName}<br>
+          <strong>Quantity:</strong> ${productQuantity}<br>
+          <strong>Category:</strong> ${productCategory}<br>
+          <strong>Price:</strong> $${productPrice}
+        </td>
+        <td class="py-2 px-4">
+          <button class="bg-red-500 text-white py-1 px-3 rounded hover:bg-red-600" onclick="deleteRow(this)">Delete</button>
+        </td>
+      `;
+
+      table.appendChild(row);
+
+      document.getElementById('inventoryForm').reset();
+    });
+
+    function deleteRow(button) {
+      button.parentElement.parentElement.remove();
+    }
+
+    document.getElementById('downloadPdfBtn').addEventListener('click', async function() {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+
+      let yPosition = 10;
+      doc.text('Inventory List', 10, yPosition);
+      yPosition += 10;
+
+      const rows = document.querySelectorAll('#inventoryTable tr');
+      rows.forEach(row => {
+        const details = row.querySelector('td').innerText;
+        doc.text(details, 10, yPosition);
+        yPosition += 10;
+      });
+
+      doc.save('inventory.pdf');
+    });
+  </script>
+</body>
+</html>

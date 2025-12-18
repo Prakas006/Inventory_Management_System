@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manager Dashboard | Inventory Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../admin-dashboard/styles.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-box-open"></i>
+                    <span>Inventory Pro</span>
+                </div>
+                <button id="mobile-toggle" class="mobile-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            
+            <div class="sidebar-menu">
+                <div class="menu-header">MAIN MENU</div>
+                <ul>
+                    <li class="active">
+                        <a href="manager-dashboard.html">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="monitor_inventory.html">
+                            <i class="fas fa-box"></i>
+                            <span>Monitor Inventory</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="approve_reject.html">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Approve/Reject Orders</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="track- sales.html">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Track Sales</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="restocking_alerts.html">
+                            <i class="fas fa-bell"></i>
+                            <span>Restocking Alerts</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="employee_performance.html">
+                            <i class="fas fa-users"></i>
+                            <span>Employee Reports</span>
+                        </a>
+                    </li>
+                </ul>
+                
+                <div class="menu-header">SETTINGS</div>
+                <ul>
+                    <li>
+                        <a href="#">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="fas fa-question-circle"></i>
+                            <span>Help</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="sidebar-footer">
+                <a href="../index.html" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </nav>
+        
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="search-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search...">
+                </div>
+                
+                <div class="top-bar-right">
+                    <div class="notifications">
+                        <i class="far fa-bell"></i>
+                        <span class="badge">5</span>
+                    </div>
+                    
+                    <div class="user-profile">
+                        <img src="../WhatsApp Image 2025-02-05 at 23.27.50_1a0fd83f.jpg" alt="Manager">
+                        <span>Manager User</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    
+                    <div class="theme-switch">
+                        <input type="checkbox" id="theme-toggle">
+                        <label for="theme-toggle">
+                            <i class="fas fa-moon"></i>
+                            <i class="fas fa-sun"></i>
+                        </label>
+                    </div>
+                </div>
+            </header>
+            
+            <div class="dashboard-content">
+                <div class="page-header">
+                    <h2>Manager Dashboard</h2>
+                    <p>Welcome back, Manager! Here's what's happening with your inventory today.</p>
+                </div>
+                
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <div class="stat-card-icon products">
+                            <i class="fas fa-box"></i>
+                        </div>
+                        <div class="stat-card-info">
+                            <h3>Total Inventory</h3>
+                            <p>3,842</p>
+                            <span class="trend up">
+                                <i class="fas fa-arrow-up"></i> 8.3%
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-card-icon sales">
+                            <i class="fas fa-file-invoice-dollar"></i>
+                        </div>
+                        <div class="stat-card-info">
+                            <h3>Pending Orders</h3>
+                            <p>24</p>
+                            <span class="trend down">
+                                <i class="fas fa-arrow-down"></i> 2.1%
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-card-icon low-stock">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="stat-card-info">
+                            <h3>Restock Needed</h3>
+                            <p>18</p>
+                            <span class="trend up">
+                                <i class="fas fa-arrow-up"></i> 4.5%
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-card-icon users">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+                        <div class="stat-card-info">
+                            <h3>Staff Performance</h3>
+                            <p>92%</p>
+                            <span class="trend up">
+                                <i class="fas fa-arrow-up"></i> 3.2%
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-grid">
+                    <div class="dashboard-card recent-activity">
+                        <div class="card-header">
+                            <h3>Inventory Updates</h3>
+                            <a href="#" class="view-all">View All</a>
+                        </div>
+                        <div class="activity-list">
+                            <div class="activity-item">
+                                <div class="activity-icon added">
+                                    <i class="fas fa-truck-loading"></i>
+                                </div>
+                                <div class="activity-details">
+                                    <p><strong>New Shipment</strong> received for <strong>Winter Collection</strong></p>
+                                    <span class="time">30 minutes ago</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon updated">
+                                    <i class="fas fa-sync-alt"></i>
+                                </div>
+                                <div class="activity-details">
+                                    <p><strong>Stock Updated</strong> for <strong>Summer Dresses</strong></p>
+                                    <span class="time">1 hour ago</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon alert">
+                                    <i class="fas fa-exclamation"></i>
+                                </div>
+                                <div class="activity-details">
+                                    <p><strong>Low Stock Alert</strong> for <strong>Men's Casual Shirts</strong></p>
+                                    <span class="time">3 hours ago</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon sold">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div class="activity-details">
+                                    <p><strong>Order #12458</strong> approved for <strong>$3,240</strong></p>
+                                    <span class="time">Yesterday</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card quick-actions">
+                        <div class="card-header">
+                            <h3>Quick Actions</h3>
+                        </div>
+                        <div class="quick-actions-grid">
+                            <a href="monitor_inventory.html" class="quick-action-item">
+                                <i class="fas fa-search"></i>
+                                <span>Check Stock</span>
+                            </a>
+                            <a href="approve_reject.html" class="quick-action-item">
+                                <i class="fas fa-check"></i>
+                                <span>Review Orders</span>
+                            </a>
+                            <a href="restocking_alerts.html" class="quick-action-item">
+                                <i class="fas fa-bell"></i>
+                                <span>View Alerts</span>
+                            </a>
+                            <a href="employee_performance.html" class="quick-action-item">
+                                <i class="fas fa-user-check"></i>
+                                <span>Staff Reports</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

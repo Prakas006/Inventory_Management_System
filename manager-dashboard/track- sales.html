@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Daily/Weekly Sales</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-r from-blue-500 to-purple-500 min-h-screen flex items-center justify-center">
+    <div class="w-full max-w-3xl bg-white p-6 rounded-lg shadow-lg">
+        <h2 class="text-2xl font-bold text-center text-gray-800">📊 Track Daily/Weekly Sales</h2>
+        <p class="text-center text-gray-600">Select a date range to view sales reports:</p>
+
+        <div class="flex flex-col md:flex-row gap-4 mt-4">
+            <div class="flex-1">
+                <label class="block text-gray-700">Start Date:</label>
+                <input type="date" id="dateStart" class="w-full p-2 border rounded-md">
+            </div>
+            <div class="flex-1">
+                <label class="block text-gray-700">End Date:</label>
+                <input type="date" id="dateEnd" class="w-full p-2 border rounded-md">
+            </div>
+        </div>
+
+        <button onclick="generateSalesReport()" class="mt-4 w-full bg-blue-600 text-white py-2 rounded-md hover:bg-blue-700">View Sales Report</button>
+
+        <div class="mt-6 overflow-x-auto">
+            <table class="w-full border-collapse border border-gray-300">
+                <thead>
+                    <tr class="bg-gray-200">
+                        <th class="p-3 border">Date</th>
+                        <th class="p-3 border">Item Sold</th>
+                        <th class="p-3 border">Quantity</th>
+                        <th class="p-3 border">Total Revenue (₹)</th>
+                    </tr>
+                </thead>
+                <tbody id="salesTable" class="text-center">
+                    <tr>
+                        <td colspan="4" class="p-4 text-gray-500">Select a date range to see sales data.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        const salesData = [
+            { date: "2025-02-01", item: "T-shirts", quantity: 2, revenue: 120000 },
+            { date: "2025-02-02", item: "Jeans", quantity: 5, revenue: 75000 },
+            { date: "2025-02-03", item: "Shorts", quantity: 3, revenue: 9000 },
+        ];
+
+        function generateSalesReport() {
+            const dateStart = document.getElementById("dateStart").value;
+            const dateEnd = document.getElementById("dateEnd").value;
+
+            if (!dateStart || !dateEnd) {
+                alert("Please select both start and end dates.");
+                return;
+            }
+
+            const filteredSales = salesData.filter(sale => sale.date >= dateStart && sale.date <= dateEnd);
+            const tableBody = document.getElementById("salesTable");
+            tableBody.innerHTML = "";
+
+            if (filteredSales.length === 0) {
+                tableBody.innerHTML = "<tr><td colspan='4' class='p-4 text-gray-500'>No sales data for the selected range.</td></tr>";
+            } else {
+                filteredSales.forEach(sale => {
+                    const row = `<tr class='bg-white border'>
+                        <td class='p-3 border'>${sale.date}</td>
+                        <td class='p-3 border'>${sale.item}</td>
+                        <td class='p-3 border'>${sale.quantity}</td>
+                        <td class='p-3 border'>₹${sale.revenue}</td>
+                    </tr>`;
+                    tableBody.innerHTML += row;
+                });
+            }
+        }
+    </script>
+</body>
+</html>

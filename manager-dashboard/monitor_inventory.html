@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitor Inventory | Manager Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../admin-dashboard/styles.css">
+    <style>
+        .inventory-container {
+            background-color: var(--bg-white);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 30px;
+        }
+        
+        .filter-controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .filter-group label {
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: var(--text-color);
+        }
+        
+        .filter-group select {
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-light);
+            color: var(--text-color);
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .inventory-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .inventory-table th {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 500;
+        }
+        
+        .inventory-table td {
+            padding: 15px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-color);
+        }
+        
+        .inventory-table tr:nth-child(even) {
+            background-color: var(--bg-light);
+        }
+        
+        .inventory-table tr:hover {
+            background-color: rgba(118, 75, 162, 0.05);
+        }
+        
+        .stock-low {
+            color: var(--danger-color);
+            font-weight: 500;
+        }
+        
+        .stock-medium {
+            color: var(--warning-color);
+            font-weight: 500;
+        }
+        
+        .stock-high {
+            color: var(--success-color);
+            font-weight: 500;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        
+        .btn-edit {
+            background-color: var(--primary-light);
+            color: white;
+        }
+        
+        .btn-reorder {
+            background-color: var(--warning-color);
+            color: white;
+        }
+        
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-box-open"></i>
+                    <span>Inventory Pro</span>
+                </div>
+                <button id="mobile-toggle" class="mobile-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            
+            <div class="sidebar-menu">
+                <div class="menu-header">MAIN MENU</div>
+                <ul>
+                    <li>
+                        <a href="manager-dashboard.html">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="active">
+                        <a href="monitor_inventory.html">
+                            <i class="fas fa-box"></i>
+                            <span>Monitor Inventory</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="approve_reject.html">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Approve/Reject Orders</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="track- sales.html">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Track Sales</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="restocking_alerts.html">
+                            <i class="fas fa-bell"></i>
+                            <span>Restocking Alerts</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="employee_performance.html">
+                            <i class="fas fa-users"></i>
+                            <span>Employee Reports</span>
+                        </a>
+                    </li>
+                </ul>
+                
+                <div class="menu-header">SETTINGS</div>
+                <ul>
+                    <li>
+                        <a href="#">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="fas fa-question-circle"></i>
+                            <span>Help</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="sidebar-footer">
+                <a href="../index.html" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </nav>
+        
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="search-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search products...">
+                </div>
+                
+                <div class="top-bar-right">
+                    <div class="notifications">
+                        <i class="far fa-bell"></i>
+                        <span class="badge">5</span>
+                    </div>
+                    
+                    <div class="user-profile">
+                        <img src="../WhatsApp Image 2025-02-05 at 23.27.50_1a0fd83f.jpg" alt="Manager">
+                        <span>Manager User</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    
+                    <div class="theme-switch">
+                        <input type="checkbox" id="theme-toggle">
+                        <label for="theme-toggle">
+                            <i class="fas fa-moon"></i>
+                            <i class="fas fa-sun"></i>
+                        </label>
+                    </div>
+                </div>
+            </header>
+            
+            <div class="dashboard-content">
+                <div class="page-header">
+                    <h2>Monitor Inventory</h2>
+                    <p>Track and manage your current inventory levels</p>
+                </div>
+                
+                <div class="inventory-container">
+                    <div class="filter-controls">
+                        <div class="filter-group">
+                            <label for="product-select">Product Category</label>
+                            <select id="product-select">
+                                <option value="none">All Products</option>
+                                <option value="tshirt">T-shirts</option>
+                                <option value="jeans">Jeans</option>
+                                <option value="jacket">Jackets</option>
+                                <option value="sneakers">Sneakers</option>
+                                <option value="hats">Hats</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label for="size-select">Size</label>
+                            <select id="size-select">
+                                <option value="none">All Sizes</option>
+                                <option value="small">Small</option>
+                                <option value="medium">Medium</option>
+                                <option value="large">Large</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label for="stock-select">Stock Level</label>
+                            <select id="stock-select">
+                                <option value="none">All Levels</option>
+                                <option value="low">Low Stock</option>
+                                <option value="medium">Medium Stock</option>
+                                <option value="high">High Stock</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <table id="inventory-table" class="inventory-table">
+                        <thead>
+                            <tr>
+                                <th>Product Name</th>
+                                <th>SKU</th>
+                                <th>Size</th>
+                                <th>Stock Level</th>
+                                <th>Last Updated</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="tshirt small">
+                                <td>Basic Cotton T-shirt</td>
+                                <td>TS-001-S</td>
+                                <td>Small</td>
+                                <td class="stock-high">50</td>
+                                <td>Today, 10:30 AM</td>
+                                <td class="action-buttons">
+                                    <button class="btn btn-edit"><i class="fas fa-edit"></i> Edit</button>
+                                    <button class="btn btn-reorder"><i class="fas fa-sync-alt"></i> Restock</button>
+                                </td>
+                            </tr>
+                            <tr class="tshirt medium">
+                                <td>Basic Cotton T-shirt</td>
+                                <td>TS-001-M</td>
+                                <td>Medium</td>
+                                <td class="stock-high">60</td>
+                                <td>Today, 10:30 AM</td>
+                                <td class="action-buttons">
+                                    <button class="btn btn-edit"><i class="fas fa-edit"></i> Edit</button>
+                                    <button class="btn btn-reorder"><i class="fas fa-sync-alt"></i> Restock</button>
+                                </td>
+                            </tr>
+                            <tr class="tshirt large">
+                                <td>Basic Cotton T-shirt</td>
+                                <td>TS-001-L</td>
+                                <td>Large</td>
+                                <td class="stock-medium">40</td>
+                                <td>Today, 10:30 AM</td>
+                                <td class="action-buttons">
+                                    <button class="btn btn-edit"><i class="fas fa-edit"></i> Edit</button>
+                                    <button class="btn btn-reorder"><i class="fas fa-sync-alt"></i> Restock</button>
+                                </td>
+                            </tr>
+                            <tr class="jeans small">
+                                <td>Slim Fit Denim Jeans</td>
+                                <td>JN-002-S</td>
+                                <td>Small</td>
+                                <td class="stock-medium">30</td>
+                                <td>Yesterday, 2:15 PM</td>
+                                <td class="action-buttons">
+                                    <button class="btn btn-edit"><i class="fas fa-edit"></i> Edit</button>
+                                    <button class="btn btn-reorder"><i class="fas fa-sync-alt"></i> Restock</button>
+                                </td>
+                            </tr>
+                            <tr class="jeans medium">
+                                <td>Slim Fit Denim Jeans</td>
+                                <td>JN-002-M</td>
+                                <td>Medium</td>
+                                <td class="stock-high">80</td>
+                                <td>Yesterday, 2:15 PM</td>
+                                <td class="action-buttons">
+                                    <button class="btn btn-edit"><i class="fas fa-edit"></i> Edit</button>
+                                    <button class="btn btn-reorder"><i class="fas fa-sync-alt"></i> Restock</button>
+                                </td>
+                            </tr>
+                            <tr class="jeans large">
+                                <td>Slim Fit Denim Jeans</td>
+                                <td>JN-002-L</td>
+                                <td>Large</td>
+                                <td class="stock-high">90</td>
+                                <td>Yesterday, 2:15 PM</td>
+                                <td class="action-buttons">
+                                    <button class="btn btn-edit"><i class="fas fa-edit"></i> Edit</button>
+                                    <button class="btn btn-reorder"><i class="fas fa-sync-alt"></i> Restock</button>
+                                </td>
+                            </tr>
+                            <tr class="jacket small">
+                                <td>Winter Padded Jacket</td>
+                                <td>JK-003-S</td>
+                                <td>Small</td>
+                                <td class="stock-medium">20</td>
+                                <td>Dec 15, 9:45 AM</td>
+                                <td class="action-buttons">
+                                    <button class="btn btn-edit"><i class="fas fa-edit"></i> Edit</button>
+                                    <button class="btn btn-reorder"><i class="fas fa-sync-alt"></i> Restock</button>
+                                </td>
+                            </tr>
+                            <tr class="jacket medium">
+                                <td>Winter Padded Jacket</td>
+                                <td>JK-003-M</td>
+                                <td>Medium</td>
+                                <td class="stock-low">15</td>
+                                <td>Dec 15, 9:45 AM</td>
+                                <td class="action-buttons">
+                                    <button class="btn btn-edit"><i class="fas fa-edit"></i> Edit</button>
+                                    <button class="btn btn-reorder"><i class="fas fa-sync-alt"></i> Restock</button>
+                                </td>
+                            </tr>
+                            <tr class="jacket large">
+                                <td>Winter Padded Jacket</td>
+                                <td>JK-003-L</td>
+                                <td>Large</td>
+                                <td class="stock-low">15</td>
+                                <td>Dec 15, 9:45 AM</td>
+                                <td class="action-buttons">
+                                    <button class="btn btn-edit"><i class="fas fa-edit"></i> Edit</button>
+                                    <button class="btn btn-reorder"><i class="fas fa-sync-alt"></i> Restock</button>
+                                </td>
+                            </tr>
+                            <tr class="sneakers small">
+                                <td>Casual Canvas Sneakers</td>
+                                <td>SN-004-S</td>
+                                <td>Small</td>
+                                <td class="stock-medium">40</td>
+                                <td>Dec 14, 3:20 PM</td>
+                                <td class="action-buttons">
+                                    <button class="btn btn-edit"><i class="fas fa-edit"></i> Edit</button>
+                                    <button class="btn btn-reorder"><i class="fas fa-sync-alt"></i> Restock</button>
+                                </td>
+                            </tr>
+                            <tr class="sneakers medium">
+                                <td>Casual Canvas Sneakers</td>
+                                <td>SN-004-M</td>
+                                <td>Medium</td>
+                                <td class="stock-high">50</td>
+                                <td>Dec 14, 3:20 PM</td>
+                                <td class="action-buttons">
+                                    <button class="btn btn-edit"><i class="fas fa-edit"></i> Edit</button>
+                                    <button class="btn btn-reorder"><i class="fas fa-sync-alt"></i> Restock</button>
+                                </td>
+                            </tr>
+                            <tr class="sneakers large">
+                                <td>Casual Canvas Sneakers</td>
+                                <td>SN-004-L</td>
+                                <td>Large</td>
+                                <td class="stock-medium">30</td>
+                                <td>Dec 14, 3:20 PM</td>
+                                <td class="action-buttons">
+                                    <button class="btn btn-edit"><i class="fas fa-edit"></i> Edit</button>
+                                    <button class="btn btn-reorder"><i class="fas fa-sync-alt"></i> Restock</button>
+                                </td>
+                            </tr>
+                            <tr class="hats small">
+                                <td>Summer Beach Hat</td>
+                                <td>HT-005-S</td>
+                                <td>Small</td>
+                                <td class="stock-high">60</td>
+                                <td>Dec 12, 11:05 AM</td>
+                                <td class="action-buttons">
+                                    <button class="btn btn-edit"><i class="fas fa-edit"></i> Edit</button>
+                                    <button class="btn btn-reorder"><i class="fas fa-sync-alt"></i> Restock</button>
+                                </td>
+                            </tr>
+                            <tr class="hats medium">
+                                <td>Summer Beach Hat</td>
+                                <td>HT-005-M</td>
+                                <td>Medium</td>
+                                <td class="stock-low">15</td>
+                                <td>Dec 12, 11:05 AM</td>
+                                <td class="action-buttons">
+                                    <button class="btn btn-edit"><i class="fas fa-edit"></i> Edit</button>
+                                    <button class="btn btn-reorder"><i class="fas fa-sync-alt"></i> Restock</button>
+                                </td>
+                            </tr>
+                            <tr class="hats large">
+                                <td>Summer Beach Hat</td>
+                                <td>HT-005-L</td>
+                                <td>Large</td>
+                                <td class="stock-low">5</td>
+                                <td>Dec 12, 11:05 AM</td>
+                                <td class="action-buttons">
+                                    <button class="btn btn-edit"><i class="fas fa-edit"></i> Edit</button>
+                                    <button class="btn btn-reorder"><i class="fas fa-sync-alt"></i> Restock</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+    <script>
+        document.getElementById('product-select').addEventListener('change', function() {
+            filterTable();
+        });
+        
+        document.getElementById('size-select').addEventListener('change', function() {
+            filterTable();
+        });
+        
+        document.getElementById('stock-select').addEventListener('change', function() {
+            filterTable();
+        });
+        
+        function filterTable() {
+            const selectedProduct = document.getElementById('product-select').value;
+            const selectedSize = document.getElementById('size-select').value;
+            const selectedStock = document.getElementById('stock-select').value;
+            
+            const rows = document.querySelectorAll('#inventory-table tbody tr');
+            
+            rows.forEach(row => {
+                // Default to showing the row
+                let showRow = true;
+                
+                // Filter by product
+                if (selectedProduct !== 'none' && !row.classList.contains(selectedProduct)) {
+                    showRow = false;
+                }
+                
+                // Filter by size
+                if (showRow && selectedSize !== 'none' && !row.classList.contains(selectedSize)) {
+                    showRow = false;
+                }
+                
+                // Filter by stock level
+                if (showRow && selectedStock !== 'none') {
+                    const stockCell = row.querySelector('td:nth-child(4)');
+                    const stockValue = parseInt(stockCell.textContent);
+                    
+                    if (selectedStock === 'low' && stockValue > 20) {
+                        showRow = false;
+                    } else if (selectedStock === 'medium' && (stockValue <= 20 || stockValue > 45)) {
+                        showRow = false;
+                    } else if (selectedStock === 'high' && stockValue <= 45) {
+                        showRow = false;
+                    }
+                }
+                
+                // Show or hide the row
+                row.style.display = showRow ? '' : 'none';
+            });
+        }
+        
+        // Add event listeners to action buttons
+        document.querySelectorAll('.btn-edit').forEach(button => {
+            button.addEventListener('click', function() {
+                const row = this.closest('tr');
+                const productName = row.querySelector('td:first-child').textContent;
+                alert(`Edit product: ${productName}`);
+            });
+        });
+        
+        document.querySelectorAll('.btn-reorder').forEach(button => {
+            button.addEventListener('click', function() {
+                const row = this.closest('tr');
+                const productName = row.querySelector('td:first-child').textContent;
+                alert(`Restock product: ${productName}`);
+            });
+        });
+    </script>
+</body>
+</html>

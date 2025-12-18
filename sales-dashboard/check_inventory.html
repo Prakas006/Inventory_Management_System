@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check Available Inventory</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Load dark mode preference from localStorage
+        window.onload = function() {
+            if (localStorage.getItem('theme') === 'dark') {
+                document.documentElement.classList.add('dark');
+            }
+        };
+    </script>
+</head>
+<body class="flex items-center justify-center min-h-screen bg-gradient-to-br from-blue-300 to-green-400 dark:from-gray-900 dark:to-gray-700">
+
+    <div class="bg-white/20 backdrop-blur-lg shadow-lg rounded-xl p-6 w-full max-w-md text-center border border-white/30 dark:bg-gray-800/80">
+        <h2 class="text-2xl font-bold text-gray-900 dark:text-gray-200 mb-4">📦 Available Inventory</h2>
+        <p class="text-gray-700 dark:text-gray-300">Check the current stock levels of products.</p>
+
+        <div class="overflow-x-auto mt-4">
+            <table class="min-w-full bg-white/30 text-gray-900 dark:bg-gray-700 dark:text-gray-300 rounded-md shadow">
+                <thead>
+                    <tr class="bg-blue-600 text-white">
+                        <th class="px-4 py-2">Product Name</th>
+                        <th class="px-4 py-2">Category</th>
+                        <th class="px-4 py-2">Stock Available</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="border-b dark:border-gray-600">
+                        <td class="px-4 py-2">Shorts</td>
+                        <td class="px-4 py-2">Clothing</td>
+                        <td class="px-4 py-2">15</td>
+                    </tr>
+                    <tr class="border-b dark:border-gray-600">
+                        <td class="px-4 py-2">Jeans</td>
+                        <td class="px-4 py-2">Clothing</td>
+                        <td class="px-4 py-2">30</td>
+                    </tr>
+                    <tr class="border-b dark:border-gray-600">
+                        <td class="px-4 py-2">Trousers</td>
+                        <td class="px-4 py-2">Clothing</td>
+                        <td class="px-4 py-2">20</td>
+                    </tr>
+                    <tr>
+                        <td class="px-4 py-2">T-shirts</td>
+                        <td class="px-4 py-2">Clothing</td>
+                        <td class="px-4 py-2">50</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <button onclick="window.location.href='sales-dashboard.html'" 
+                class="w-full bg-gray-600 hover:bg-gray-700 text-white font-semibold py-3 rounded-lg mt-4 transition">
+            ⬅ Back to Home
+        </button>
+    </div>
+
+</body>
+</html>

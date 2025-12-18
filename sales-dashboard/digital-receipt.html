@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Receipt Generator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Load dark mode preference
+        window.onload = function() {
+            if (localStorage.getItem('theme') === 'dark') {
+                document.documentElement.classList.add('dark');
+            }
+        };
+
+        function generateReceipt() {
+            let name = document.getElementById("customerName").value.trim();
+            let items = document.getElementById("itemsPurchased").value.trim();
+            let amount = document.getElementById("totalAmount").value.trim();
+
+            if (name === "" || items === "" || amount === "" || amount <= 0) {
+                alert("Please fill out all fields with valid information.");
+                return;
+            }
+
+            document.getElementById("receiptName").textContent = name;
+            document.getElementById("receiptItems").textContent = items;
+            document.getElementById("receiptAmount").textContent = `₹${parseFloat(amount).toFixed(2)}`;
+            document.getElementById("receipt").classList.remove("hidden");
+        }
+    </script>
+</head>
+<body class="flex items-center justify-center min-h-screen bg-gradient-to-br from-blue-300 to-green-400 dark:from-gray-900 dark:to-gray-700">
+
+    <div class="bg-white/30 backdrop-blur-lg shadow-lg rounded-xl p-6 w-full max-w-md text-center border border-white/30 dark:bg-gray-800/80">
+        <h2 class="text-2xl font-bold text-gray-900 dark:text-gray-200 mb-4">🧾 Generate Digital Receipt</h2>
+        <p class="text-gray-700 dark:text-gray-300">Enter customer details and purchased items:</p>
+
+        <input type="text" id="customerName" placeholder="Customer Name" required
+               class="w-full px-4 py-3 mt-3 border rounded-lg text-gray-900 dark:text-gray-200 dark:bg-gray-700 dark:border-gray-600">
+        
+        <input type="text" id="itemsPurchased" placeholder="Items Purchased (comma-separated)" required
+               class="w-full px-4 py-3 mt-3 border rounded-lg text-gray-900 dark:text-gray-200 dark:bg-gray-700 dark:border-gray-600">
+        
+        <input type="number" id="totalAmount" placeholder="Total Amount (₹)" required
+               class="w-full px-4 py-3 mt-3 border rounded-lg text-gray-900 dark:text-gray-200 dark:bg-gray-700 dark:border-gray-600">
+        
+        <button onclick="generateReceipt()" 
+                class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-3 rounded-lg mt-4 transition">
+            ➕ Generate Receipt
+        </button>
+
+        <!-- Receipt Display -->
+        <div id="receipt" class="hidden mt-6 p-4 border rounded-lg bg-white shadow-lg dark:bg-gray-700">
+            <h3 class="text-xl font-semibold text-gray-900 dark:text-gray-200">🧾 Digital Receipt</h3>
+            <p class="text-gray-800 dark:text-gray-300"><strong>Customer Name:</strong> <span id="receiptName"></span></p>
+            <p class="text-gray-800 dark:text-gray-300"><strong>Items Purchased:</strong> <span id="receiptItems"></span></p>
+            <p class="text-lg font-bold text-green-600 dark:text-green-400"><strong>Total Amount:</strong> <span id="receiptAmount"></span></p>
+            <p class="italic text-gray-600 dark:text-gray-400">Thank you for shopping with us!</p>
+            <button onclick="window.print()" 
+                    class="w-full bg-gray-600 hover:bg-gray-700 text-white font-semibold py-3 rounded-lg mt-4 transition">
+                🖨 Print Receipt
+            </button>
+        </div>
+    </div>
+
+</body>
+</html>

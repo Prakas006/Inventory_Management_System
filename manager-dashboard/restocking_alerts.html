@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restocking Alerts | Manager Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../admin-dashboard/styles.css">
+    <style>
+        .alerts-container {
+            background-color: var(--bg-white);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 30px;
+        }
+        
+        .filter-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .filter-control {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .filter-control select, .filter-control input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-light);
+            color: var(--text-color);
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .alert-card {
+            background-color: var(--bg-light);
+            border-radius: 12px;
+            margin-bottom: 15px;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s, box-shadow 0.2s;
+            overflow: hidden;
+        }
+        
+        .alert-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .alert-header {
+            padding: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .alert-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            font-size: 16px;
+        }
+        
+        .alert-icon {
+            background-color: rgba(255, 255, 255, 0.2);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .alert-level {
+            font-size: 13px;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+        
+        .alert-critical {
+            background-color: #f44336;
+        }
+        
+        .alert-warning {
+            background-color: #ff9800;
+        }
+        
+        .alert-info {
+            background-color: #2196f3;
+        }
+        
+        .alert-content {
+            padding: 20px;
+            color: var(--text-color);
+        }
+        
+        .alert-item {
+            display: grid;
+            grid-template-columns: 3fr 1fr 1fr 1fr 1fr;
+            gap: 15px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .alert-item:last-child {
+            border-bottom: none;
+        }
+        
+        .alert-item-header {
+            font-weight: 600;
+            color: var(--text-dark);
+            padding-bottom: 10px;
+        }
+        
+        .stock-count {
+            font-weight: 600;
+        }
+        
+        .stock-low {
+            color: var(--danger-color);
+        }
+        
+        .stock-medium {
+            color: var(--warning-color);
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .btn {
+            padding: 8px 15px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background-color: var(--primary-light);
+            color: white;
+        }
+        
+        .btn-warning {
+            background-color: var(--warning-color);
+            color: white;
+        }
+        
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+        
+        .supplier-info {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px dashed var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .supplier-icon {
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary-light-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+        }
+        
+        .restock-history {
+            margin-top: 20px;
+            background-color: var(--bg-light);
+            border-radius: 8px;
+            padding: 15px;
+        }
+        
+        .history-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+        
+        .history-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .history-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 14px;
+        }
+        
+        .history-item:last-child {
+            border-bottom: none;
+        }
+        
+        .history-date {
+            color: var(--text-muted);
+            min-width: 100px;
+        }
+        
+        @media (max-width: 768px) {
+            .alert-item {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+            
+            .alert-item-header {
+                display: none;
+            }
+            
+            .alert-item > div::before {
+                content: attr(data-label);
+                font-weight: 600;
+                display: inline-block;
+                width: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-box-open"></i>
+                    <span>Inventory Pro</span>
+                </div>
+                <button id="mobile-toggle" class="mobile-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            
+            <div class="sidebar-menu">
+                <div class="menu-header">MAIN MENU</div>
+                <ul>
+                    <li>
+                        <a href="manager-dashboard.html">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="monitor_inventory.html">
+                            <i class="fas fa-box"></i>
+                            <span>Monitor Inventory</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="approve_reject.html">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Approve/Reject Orders</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="track_sales.html">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Track Sales</span>
+                        </a>
+                    </li>
+                    <li class="active">
+                        <a href="restocking_alerts.html">
+                            <i class="fas fa-bell"></i>
+                            <span>Restocking Alerts</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="employee_performance.html">
+                            <i class="fas fa-users"></i>
+                            <span>Employee Reports</span>
+                        </a>
+                    </li>
+                </ul>
+                
+                <div class="menu-header">SETTINGS</div>
+                <ul>
+                    <li>
+                        <a href="settings.html">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="fas fa-question-circle"></i>
+                            <span>Help</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="sidebar-footer">
+                <a href="../index.html" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </nav>
+        
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="search-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search alerts...">
+                </div>
+                
+                <div class="top-bar-right">
+                    <div class="notifications">
+                        <i class="far fa-bell"></i>
+                        <span class="badge">5</span>
+                    </div>
+                    
+                    <div class="user-profile">
+                        <img src="../WhatsApp Image 2025-02-05 at 23.27.50_1a0fd83f.jpg" alt="Manager">
+                        <span>Manager User</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    
+                    <div class="theme-switch">
+                        <input type="checkbox" id="theme-toggle">
+                        <label for="theme-toggle">
+                            <i class="fas fa-moon"></i>
+                            <i class="fas fa-sun"></i>
+                        </label>
+                    </div>
+                </div>
+            </header>
+            
+            <div class="dashboard-content">
+                <div class="page-header">
+                    <h2>Restocking Alerts</h2>
+                    <p>Manage low stock items and place restock orders</p>
+                </div>
+                
+                <div class="alerts-container">
+                    <div class="filter-row">
+                        <div class="filter-control">
+                            <select id="alert-level-filter">
+                                <option value="all">All Alert Levels</option>
+                                <option value="critical">Critical</option>
+                                <option value="warning">Warning</option>
+                                <option value="info">Information</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-control">
+                            <select id="category-filter">
+                                <option value="all">All Categories</option>
+                                <option value="tshirt">T-shirts</option>
+                                <option value="jeans">Jeans</option>
+                                <option value="jacket">Jackets</option>
+                                <option value="sneakers">Sneakers</option>
+                                <option value="hats">Hats</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-control">
+                            <select id="supplier-filter">
+                                <option value="all">All Suppliers</option>
+                                <option value="acme">Acme Clothing</option>
+                                <option value="premium">Premium Textiles</option>
+                                <option value="fashion">Fashion Forward</option>
+                                <option value="eco">Eco Fabrics</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="alert-card">
+                        <div class="alert-header">
+                            <div class="alert-title">
+                                <div class="alert-icon">
+                                    <i class="fas fa-exclamation"></i>
+                                </div>
+                                Critical Stock Alerts
+                            </div>
+                            <span class="alert-level alert-critical">5 Items</span>
+                        </div>
+                        <div class="alert-content">
+                            <div class="alert-item alert-item-header">
+                                <div>Product</div>
+                                <div>Current Stock</div>
+                                <div>Min. Level</div>
+                                <div>Reorder Qty</div>
+                                <div>Action</div>
+                            </div>
+                            
+                            <div class="alert-item">
+                                <div data-label="Product:">Winter Padded Jacket (Medium)</div>
+                                <div data-label="Current Stock:"><span class="stock-count stock-low">5</span></div>
+                                <div data-label="Min. Level:">20</div>
+                                <div data-label="Reorder Qty:">50</div>
+                                <div data-label="Action:">
+                                    <button class="btn btn-primary"><i class="fas fa-shopping-cart"></i> Restock</button>
+                                </div>
+                            </div>
+                            
+                            <div class="alert-item">
+                                <div data-label="Product:">Summer Beach Hat (Large)</div>
+                                <div data-label="Current Stock:"><span class="stock-count stock-low">5</span></div>
+                                <div data-label="Min. Level:">15</div>
+                                <div data-label="Reorder Qty:">30</div>
+                                <div data-label="Action:">
+                                    <button class="btn btn-primary"><i class="fas fa-shopping-cart"></i> Restock</button>
+                                </div>
+                            </div>
+                            
+                            <div class="supplier-info">
+                                <div class="supplier-icon">
+                                    <i class="fas fa-truck"></i>
+                                </div>
+                                <div>
+                                    <div><strong>Premium Textiles</strong> - Preferred Supplier</div>
+                                    <div>Last Order: Dec 10, 2023 | Avg Delivery: 3-5 days</div>
+                                </div>
+                                <button class="btn btn-secondary"><i class="fas fa-phone"></i> Contact</button>
+                            </div>
+                            
+                            <div class="btn-group">
+                                <button class="btn btn-primary"><i class="fas fa-shopping-cart"></i> Restock All</button>
+                                <button class="btn btn-secondary"><i class="fas fa-file-export"></i> Export List</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="alert-card">
+                        <div class="alert-header">
+                            <div class="alert-title">
+                                <div class="alert-icon">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                </div>
+                                Warning Stock Alerts
+                            </div>
+                            <span class="alert-level alert-warning">8 Items</span>
+                        </div>
+                        <div class="alert-content">
+                            <div class="alert-item alert-item-header">
+                                <div>Product</div>
+                                <div>Current Stock</div>
+                                <div>Min. Level</div>
+                                <div>Reorder Qty</div>
+                                <div>Action</div>
+                            </div>
+                            
+                            <div class="alert-item">
+                                <div data-label="Product:">Winter Padded Jacket (Large)</div>
+                                <div data-label="Current Stock:"><span class="stock-count stock-low">15</span></div>
+                                <div data-label="Min. Level:">10</div>
+                                <div data-label="Reorder Qty:">40</div>
+                                <div data-label="Action:">
+                                    <button class="btn btn-warning"><i class="fas fa-shopping-cart"></i> Restock</button>
+                                </div>
+                            </div>
+                            
+                            <div class="alert-item">
+                                <div data-label="Product:">Summer Beach Hat (Medium)</div>
+                                <div data-label="Current Stock:"><span class="stock-count stock-low">15</span></div>
+                                <div data-label="Min. Level:">10</div>
+                                <div data-label="Reorder Qty:">30</div>
+                                <div data-label="Action:">
+                                    <button class="btn btn-warning"><i class="fas fa-shopping-cart"></i> Restock</button>
+                                </div>
+                            </div>
+                            
+                            <div class="supplier-info">
+                                <div class="supplier-icon">
+                                    <i class="fas fa-truck"></i>
+                                </div>
+                                <div>
+                                    <div><strong>Fashion Forward</strong> - Secondary Supplier</div>
+                                    <div>Last Order: Dec 5, 2023 | Avg Delivery: 5-7 days</div>
+                                </div>
+                                <button class="btn btn-secondary"><i class="fas fa-phone"></i> Contact</button>
+                            </div>
+                            
+                            <div class="btn-group">
+                                <button class="btn btn-primary"><i class="fas fa-shopping-cart"></i> Restock All</button>
+                                <button class="btn btn-secondary"><i class="fas fa-file-export"></i> Export List</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="restock-history">
+                        <div class="history-title">Recent Restock Orders</div>
+                        <ul class="history-list">
+                            <li class="history-item">
+                                <span class="history-date">Dec 15, 2023</span>
+                                <i class="fas fa-box-open"></i>
+                                <span>Order #RS-12458 - Basic Cotton T-shirts (50 units) - <strong>Delivered</strong></span>
+                            </li>
+                            <li class="history-item">
+                                <span class="history-date">Dec 12, 2023</span>
+                                <i class="fas fa-truck"></i>
+                                <span>Order #RS-12457 - Slim Fit Denim Jeans (80 units) - <strong>In Transit</strong></span>
+                            </li>
+                            <li class="history-item">
+                                <span class="history-date">Dec 10, 2023</span>
+                                <i class="fas fa-clock"></i>
+                                <span>Order #RS-12456 - Winter Padded Jackets (40 units) - <strong>Processing</strong></span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
